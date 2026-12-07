@@ -3,10 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#14181d">
+  <meta name="theme-color" content="#0b4f8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TIK-BMN">
   <title>TIK-BMN | KPPN Banjarmasin</title>
-  <!-- Favicon Emas / Kemenkeu Style -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2314181d'/><text x='50%' y='58%' font-size='52' font-family='Arial, sans-serif' font-weight='bold' fill='%23d4af37' text-anchor='middle' dominant-baseline='middle'>BMN</text></svg>">
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Ikon Aplikasi (Browser, Android & iOS) -->
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+
   <style>
     * {
       margin: 0;
@@ -33,5 +42,15 @@
     allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
     allowfullscreen>
   </iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('PWA TIK-BMN aktif:', reg.scope))
+          .catch(err => console.log('Gagal registrasi SW:', err));
+      });
+    }
+  </script>
 </body>
 </html>
